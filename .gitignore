@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+__pycache__/
+*.pyc
+.env
+2DAM_CM_SGE_*.pdf
