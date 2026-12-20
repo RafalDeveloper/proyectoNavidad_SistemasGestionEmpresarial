@@ -5,7 +5,10 @@
     'summary': 'Gestión de una pastelería artesanal',
     'author': 'Rafal Wozniak Bebenek',
     'depends': ['base'],
-    'data': [],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/categoria_views.xml',
+    ],
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
