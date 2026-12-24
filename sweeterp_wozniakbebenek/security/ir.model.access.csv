@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_sweeterp_categoria_user,sweeterp.categoria user,model_sweeterp_categoria,base.group_user,1,1,1,1
 access_sweeterp_producto_user,sweeterp.producto user,model_sweeterp_producto,base.group_user,1,1,1,1
 access_sweeterp_ingrediente_user,sweeterp.ingrediente user,model_sweeterp_ingrediente,base.group_user,1,1,1,1
+access_sweeterp_pedido_user,sweeterp.pedido user,model_sweeterp_pedido,base.group_user,1,1,1,1
+access_sweeterp_evento_user,sweeterp.evento user,model_sweeterp_evento,base.group_user,1,1,1,1

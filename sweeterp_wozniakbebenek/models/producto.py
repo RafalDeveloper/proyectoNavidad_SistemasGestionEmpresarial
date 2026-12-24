@@ -4,6 +4,7 @@ from odoo import fields, models
 class Producto(models.Model):
     _name = "sweeterp.producto"
     _description = "Producto de SweetERP"
+    _rec_name = "nombre"
     _order = "nombre"
 
     nombre = fields.Char(string="Nombre", required=True)

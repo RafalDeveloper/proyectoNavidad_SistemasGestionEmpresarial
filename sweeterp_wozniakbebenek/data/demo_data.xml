@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="categoria_tartas" model="sweeterp.categoria">
+        <field name="nombre">Tartas</field>
+        <field name="descripcion">Tartas artesanales de repostería creativa</field>
+        <field name="activa">True</field>
+    </record>
+    <record id="categoria_cupcakes" model="sweeterp.categoria">
+        <field name="nombre">Cupcakes</field>
+        <field name="descripcion">Cupcakes decorados</field>
+        <field name="activa">True</field>
+    </record>
+    <record id="categoria_galletas" model="sweeterp.categoria">
+        <field name="nombre">Galletas</field>
+        <field name="descripcion">Galletas caseras</field>
+        <field name="activa">True</field>
+    </record>
+
+    <record id="ingrediente_harina" model="sweeterp.ingrediente">
+        <field name="nombre">Harina</field>
+        <field name="coste_kg">0.80</field>
+        <field name="alergenico">True</field>
+    </record>
+    <record id="ingrediente_azucar" model="sweeterp.ingrediente">
+        <field name="nombre">Azúcar</field>
+        <field name="coste_kg">1.10</field>
+        <field name="alergenico">False</field>
+    </record>
+    <record id="ingrediente_chocolate" model="sweeterp.ingrediente">
+        <field name="nombre">Chocolate</field>
+        <field name="coste_kg">6.50</field>
+        <field name="alergenico">False</field>
+    </record>
+    <record id="ingrediente_mantequilla" model="sweeterp.ingrediente">
+        <field name="nombre">Mantequilla</field>
+        <field name="coste_kg">7.20</field>
+        <field name="alergenico">True</field>
+    </record>
+    <record id="ingrediente_leche" model="sweeterp.ingrediente">
+        <field name="nombre">Leche</field>
+        <field name="coste_kg">0.95</field>
+        <field name="alergenico">True</field>
+    </record>
+
+    <record id="producto_tarta_chocolate" model="sweeterp.producto">
+        <field name="nombre">Tarta de Chocolate</field>
+        <field name="precio">24.90</field>
+        <field name="stock">6</field>
+        <field name="disponible">True</field>
+        <field name="categoria_id" ref="categoria_tartas"/>
+        <field name="ingrediente_ids" eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_azucar'), ref('ingrediente_chocolate'), ref('ingrediente_mantequilla'), ref('ingrediente_leche')])]"/>
+    </record>
+    <record id="producto_cupcake_oreo" model="sweeterp.producto">
+        <field name="nombre">Cupcake Oreo</field>
+        <field name="precio">3.50</field>
+        <field name="stock">24</field>
+        <field name="disponible">True</field>
+        <field name="categoria_id" ref="categoria_cupcakes"/>
+        <field name="ingrediente_ids" eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_azucar'), ref('ingrediente_chocolate'), ref('ingrediente_mantequilla')])]"/>
+    </record>
+    <record id="producto_galleta_red_velvet" model="sweeterp.producto">
+        <field name="nombre">Galleta Red Velvet</field>
+        <field name="precio">2.80</field>
+        <field name="stock">40</field>
+        <field name="disponible">True</field>
+        <field name="categoria_id" ref="categoria_galletas"/>
+        <field name="ingrediente_ids" eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_azucar'), ref('ingrediente_mantequilla'), ref('ingrediente_leche')])]"/>
+    </record>
+
+    <record id="pedido_demo_001" model="sweeterp.pedido">
+        <field name="referencia">PED-001</field>
+        <field name="producto_id" ref="producto_tarta_chocolate"/>
+        <field name="cantidad">2</field>
+        <field name="estado">confirmado</field>
+    </record>
+
+    <record id="evento_demo_cumpleanos" model="sweeterp.evento">
+        <field name="nombre">Cumpleaños de Ana</field>
+        <field name="cliente">Ana</field>
+        <field name="fecha_evento">2027-01-15</field>
+        <field name="tipo">cumpleanos</field>
+        <field name="producto_id" ref="producto_cupcake_oreo"/>
+        <field name="cantidad">12</field>
+        <field name="estado">confirmado</field>
+        <field name="notas">Encargo de cupcakes para un cumpleaños</field>
+    </record>
+</odoo>

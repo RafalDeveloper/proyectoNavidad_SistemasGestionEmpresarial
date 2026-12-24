@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sweeterp_pedido_list" model="ir.ui.view">
+        <field name="name">sweeterp.pedido.list</field>
+        <field name="model">sweeterp.pedido</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="referencia"/>
+                <field name="fecha"/>
+                <field name="producto_id"/>
+                <field name="cantidad"/>
+                <field name="importe_total"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sweeterp_pedido_form" model="ir.ui.view">
+        <field name="name">sweeterp.pedido.form</field>
+        <field name="model">sweeterp.pedido</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="confirmar_pedido" string="Confirmar" type="object" class="btn-primary" invisible="estado != 'borrador'"/>
+                    <button name="marcar_entregado" string="Marcar entregado" type="object" invisible="estado == 'entregado'"/>
+                    <field name="estado" widget="statusbar" statusbar_visible="borrador,confirmado,preparado,entregado"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="referencia"/>
+                        <field name="fecha"/>
+                        <field name="producto_id"/>
+                        <field name="cantidad"/>
+                        <field name="importe_total"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sweeterp_pedido_kanban" model="ir.ui.view">
+        <field name="name">sweeterp.pedido.kanban</field>
+        <field name="model">sweeterp.pedido</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado">
+                <field name="referencia"/>
+                <field name="producto_id"/>
+                <field name="importe_total"/>
+                <field name="estado"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card">
+                            <strong><field name="referencia"/></strong>
+                            <div><field name="producto_id"/></div>
+                            <div>Total: <field name="importe_total"/> €</div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_sweeterp_pedido" model="ir.actions.act_window">
+        <field name="name">Pedidos</field>
+        <field name="res_model">sweeterp.pedido</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <menuitem id="menu_sweeterp_pedido" name="Pedidos" parent="menu_sweeterp_root" action="action_sweeterp_pedido"/>
+</odoo>

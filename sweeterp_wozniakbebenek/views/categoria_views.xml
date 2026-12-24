@@ -7,6 +7,7 @@
             <list>
                 <field name="nombre"/>
                 <field name="descripcion"/>
+                <field name="numero_productos"/>
                 <field name="activa"/>
             </list>
         </field>
@@ -21,8 +22,21 @@
                     <group>
                         <field name="nombre"/>
                         <field name="descripcion"/>
+                        <field name="numero_productos"/>
                         <field name="activa"/>
                     </group>
+                    <notebook>
+                        <page string="Productos">
+                            <field name="producto_ids" readonly="1">
+                                <list>
+                                    <field name="nombre"/>
+                                    <field name="precio"/>
+                                    <field name="stock"/>
+                                    <field name="disponible"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
