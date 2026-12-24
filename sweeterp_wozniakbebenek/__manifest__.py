@@ -8,6 +8,7 @@
     'data': [
         'security/ir.model.access.csv',
         'views/categoria_views.xml',
+        'views/producto_views.xml',
     ],
     'installable': True,
     'application': True,

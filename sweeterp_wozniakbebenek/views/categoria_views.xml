@@ -5,7 +5,7 @@
         <field name="model">sweeterp.categoria</field>
         <field name="arch" type="xml">
             <list>
-                <field name="name"/>
+                <field name="nombre"/>
                 <field name="descripcion"/>
                 <field name="activa"/>
             </list>
@@ -19,7 +19,7 @@
             <form>
                 <sheet>
                     <group>
-                        <field name="name"/>
+                        <field name="nombre"/>
                         <field name="descripcion"/>
                         <field name="activa"/>
                     </group>
@@ -33,7 +33,7 @@
         <field name="model">sweeterp.categoria</field>
         <field name="arch" type="xml">
             <search>
-                <field name="name"/>
+                <field name="nombre"/>
                 <filter name="activas" string="Activas" domain="[('activa', '=', True)]"/>
             </search>
         </field>
