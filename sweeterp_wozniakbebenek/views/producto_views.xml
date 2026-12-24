@@ -28,6 +28,7 @@
                         <field name="stock"/>
                         <field name="disponible"/>
                         <field name="fecha_creacion"/>
+                        <field name="ingrediente_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
             </form>

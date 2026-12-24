@@ -19,3 +19,4 @@ class Producto(models.Model):
         string="Categoría",
         required=True,
     )
+    ingrediente_ids = fields.Many2many("sweeterp.ingrediente", "sweeterp_producto_ingrediente_rel", "producto_id", "ingrediente_id", string="Ingredientes")
